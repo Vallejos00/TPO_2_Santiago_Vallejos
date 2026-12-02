@@ -10,7 +10,6 @@ import modelo.Accion;
 import modelo.Atacar;
 import modelo.Batalla;
 import modelo.Defender;
-import modelo.Enemigo;
 import modelo.Entidad;
 import modelo.Habilidad;
 import modelo.Item;
@@ -24,6 +23,8 @@ import vista.VistaBatalla;
 import vista.VistaResultados;
 
 public class ControladorBatalla {
+
+    private static final int CANTIDAD_PROXIMOS_TURNOS = 6;
 
     private final VentanaPrincipal ventana;
     private final VistaBatalla vistaBatalla;
@@ -101,9 +102,11 @@ public class ControladorBatalla {
     // ---- Flujo del turno ----
 
     public void ejecutarAccion(Accion accion) {
-        accion.ejecutar();
-        batalla.registrar(accion.getResultado());
-        batalla.terminarTurno();
+        // La batalla (modelo) valida y ejecuta; si rechaza la acción, el turno no avanza.
+        if (!batalla.ejecutarAccion(accion)) {
+            vistaBatalla.mostrarMensaje("Esa acción no es válida.");
+            return;
+        }
         procesarTurnosEnemigos();
         refrescarVista();
     }
@@ -152,18 +155,18 @@ public class ControladorBatalla {
     private boolean esTurnoDelJugador() {
         return batalla != null
             && !batalla.estaTerminada()
-            && batalla.getTurnoActual() instanceof Personaje;
+            && batalla.getTurnoActual().esHeroe();
     }
 
     private void procesarTurnosEnemigos() {
-        while (!batalla.estaTerminada() && batalla.getTurnoActual() instanceof Enemigo) {
+        while (!batalla.estaTerminada() && !batalla.getTurnoActual().esHeroe()) {
             batalla.ejecutarTurno();
         }
     }
 
     private EstadoBatallaDTO crearEstadoBatallaDTO() {
         Entidad turno = batalla.getTurnoActual();
-        boolean turnoPersonaje = !batalla.estaTerminada() && turno instanceof Personaje;
+        boolean turnoPersonaje = !batalla.estaTerminada() && turno.esHeroe();
 
         int indiceTurno = -1;
         List<HabilidadDTO> habilidades = new ArrayList<>();
@@ -181,6 +184,11 @@ public class ControladorBatalla {
             }
         }
 
+        List<String> proximosTurnos = new ArrayList<>();
+        for (Entidad e : batalla.getProximosTurnos(CANTIDAD_PROXIMOS_TURNOS)) {
+            proximosTurnos.add(e.getNombre());
+        }
+
         return new EstadoBatallaDTO(
             ConversorDTO.entidades(batalla.getParty().getPersonajes()),
             ConversorDTO.entidad(batalla.getEnemigo()),
@@ -188,6 +196,7 @@ public class ControladorBatalla {
             indiceTurno,
             habilidades,
             items,
+            proximosTurnos,
             new ArrayList<>(batalla.getRegistro()),
             batalla.estaTerminada(),
             partida.getNumeroBatallaActual(),

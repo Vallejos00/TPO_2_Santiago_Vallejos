@@ -10,6 +10,16 @@ public class Orco extends Enemigo {
     }
 
     @Override
+    public String getDescripcion() {
+        return "Bruto: golpea fuerte y se cubre";
+    }
+
+    @Override
+    public String getSprite() {
+        return "orco.png";
+    }
+
+    @Override
     public Accion elegirAccion(Batalla batalla) {
         boolean herido = getVida() * 100 / getVidaMaxima() < 40;
         if (herido && !estaDefendiendo() && tiraDado(50)) {

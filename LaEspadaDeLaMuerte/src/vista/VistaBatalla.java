@@ -21,6 +21,7 @@ import vista.paneles.PanelAcciones;
 import vista.paneles.PanelEscenaBatalla;
 import vista.paneles.PanelEstadoEntidad;
 import vista.paneles.PanelFondo;
+import vista.paneles.PanelOrdenTurnos;
 import vista.paneles.PanelRegistro;
 
 /** Pantalla de batalla: mazmorra, party vs enemigo, mensajes arriba, estado y menú de acciones abajo. */
@@ -30,6 +31,7 @@ public class VistaBatalla extends PanelFondo {
 
     private final PanelRegistro panelRegistro = new PanelRegistro();
     private final PanelEscenaBatalla panelEscena = new PanelEscenaBatalla();
+    private final PanelOrdenTurnos panelOrden = new PanelOrdenTurnos();
     private final JLabel lblInfo = new JLabel(" ", SwingConstants.RIGHT);
     private final List<PanelEstadoEntidad> panelesParty = new ArrayList<>();
     private final JPanel sur = new JPanel(new GridBagLayout());
@@ -47,7 +49,11 @@ public class VistaBatalla extends PanelFondo {
         norte.setOpaque(false);
         norte.setBorder(BorderFactory.createEmptyBorder(14, 14, 0, 18));
         norte.add(panelRegistro, BorderLayout.WEST);
-        norte.add(lblInfo, BorderLayout.EAST);
+        JPanel derecha = new JPanel(new BorderLayout(0, 8));
+        derecha.setOpaque(false);
+        derecha.add(lblInfo, BorderLayout.NORTH);
+        derecha.add(panelOrden, BorderLayout.CENTER);
+        norte.add(derecha, BorderLayout.EAST);
         panelRegistro.setPreferredSize(new java.awt.Dimension(560, 104));
 
         JPanel estados = new JPanel(new GridLayout(1, 4, 10, 0));
@@ -90,6 +96,7 @@ public class VistaBatalla extends PanelFondo {
         for (int i = 0; i < party.size() && i < panelesParty.size(); i++) {
             panelesParty.get(i).actualizar(party.get(i), i == estado.getIndiceTurnoParty());
         }
+        panelOrden.actualizar(estado.getProximosTurnos());
         panelEscena.actualizar(estado);
         panelRegistro.actualizar(estado.getRegistro());
 

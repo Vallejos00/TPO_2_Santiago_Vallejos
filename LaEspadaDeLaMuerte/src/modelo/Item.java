@@ -14,5 +14,10 @@ public abstract class Item implements Serializable {
 
     public abstract void aplicarEfecto(Entidad entidad);
 
+    /** Texto para el registro de batalla; cada tipo de ítem puede decirlo a su manera. */
+    public String mensajeDeUso(Entidad usuario) {
+        return usuario.getNombre() + " usó " + nombre + ".";
+    }
+
     public String getNombre() { return nombre; }
 }

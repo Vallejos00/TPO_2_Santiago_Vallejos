@@ -81,13 +81,47 @@ public abstract class Entidad implements Serializable {
         return defendiendo;
     }
 
+    // ---- Pertenencia a un bando (polimorfismo: evita preguntar "instanceof") ----
+
+    /** true si pertenece al bando de los héroes (la party), false si es un enemigo. */
+    public abstract boolean esHeroe();
+
+    public boolean esAliadoDe(Entidad otra) {
+        return esHeroe() == otra.esHeroe();
+    }
+
+    // ---- Datos que cada tipo de entidad conoce sobre sí misma ----
+
+    /** Texto corto para mostrar en las tarjetas. */
+    public abstract String getDescripcion();
+
+    /** Nombre del archivo de imagen en recursos/sprites. */
+    public abstract String getSprite();
+
+    /** Los enemigos no tienen nivel; los personajes lo redefinen. */
+    public int getNivel() { return 0; }
+
+    // ---- Ítems y equipo: por defecto una entidad no tiene inventario ni equipo ----
+
+    public boolean poseeItem(Item item) { return false; }
+
+    public void descartarItem(Item item) { }
+
+    public void equipar(Equipo equipo) { }
+
+    /** Bonus que suma el equipo al ataque (0 si no lleva equipo). */
+    protected int bonusAtaque() { return 0; }
+
+    /** Bonus que suma el equipo a la defensa (0 si no lleva equipo). */
+    protected int bonusDefensa() { return 0; }
+
     public String getNombre() { return nombre; }
     public int getVida() { return vida; }
     public int getVidaMaxima() { return vidaMaxima; }
     public int getMana() { return mana; }
     public int getManaMaximo() { return manaMaximo; }
-    public int getAtaque() { return ataque; }
-    public int getDefensa() { return defensa; }
+    public int getAtaque() { return ataque + bonusAtaque(); }
+    public int getDefensa() { return defensa + bonusDefensa(); }
     public int getVelocidad() { return velocidad; }
 
     public List<Habilidad> getHabilidades() {

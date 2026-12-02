@@ -10,6 +10,7 @@ public class EstadoBatallaDTO {
     private final int indiceTurnoParty;
     private final List<HabilidadDTO> habilidades;
     private final List<String> items;
+    private final List<String> proximosTurnos;
     private final List<String> registro;
     private final boolean batallaTerminada;
     private final int numeroBatalla;
@@ -18,7 +19,7 @@ public class EstadoBatallaDTO {
     public EstadoBatallaDTO(List<EntidadDTO> party, EntidadDTO enemigo,
                             String nombreTurnoActual, int indiceTurnoParty,
                             List<HabilidadDTO> habilidades, List<String> items,
-                            List<String> registro, boolean batallaTerminada,
+                            List<String> proximosTurnos, List<String> registro, boolean batallaTerminada,
                             int numeroBatalla, int totalBatallas) {
         this.party = party;
         this.enemigo = enemigo;
@@ -26,6 +27,7 @@ public class EstadoBatallaDTO {
         this.indiceTurnoParty = indiceTurnoParty;
         this.habilidades = habilidades;
         this.items = items;
+        this.proximosTurnos = proximosTurnos;
         this.registro = registro;
         this.batallaTerminada = batallaTerminada;
         this.numeroBatalla = numeroBatalla;
@@ -39,6 +41,8 @@ public class EstadoBatallaDTO {
     public int getIndiceTurnoParty() { return indiceTurnoParty; }
     public List<HabilidadDTO> getHabilidades() { return habilidades; }
     public List<String> getItems() { return items; }
+    /** Nombres en el orden en que van a jugar, empezando por quien juega ahora. */
+    public List<String> getProximosTurnos() { return proximosTurnos; }
     public List<String> getRegistro() { return registro; }
     public boolean isBatallaTerminada() { return batallaTerminada; }
     public int getNumeroBatalla() { return numeroBatalla; }

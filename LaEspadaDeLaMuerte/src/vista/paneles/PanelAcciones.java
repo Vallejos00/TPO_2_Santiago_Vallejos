@@ -16,6 +16,11 @@ public class PanelAcciones extends CuadroRPG {
 
     private static final long serialVersionUID = 1L;
 
+    private static final int ANCHO = 350;
+    private static final int ALTO_MINIMO = 214;
+    private static final int ALTO_FILA = 36;     // 34 de la fila + 2 de separación
+    private static final int MARGEN_VERTICAL = 24;
+
     private final ControladorBatalla controlador;
     private final ListaMenu menu = new ListaMenu();
 
@@ -25,7 +30,7 @@ public class PanelAcciones extends CuadroRPG {
         super(new BorderLayout());
         this.controlador = controlador;
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        setPreferredSize(new Dimension(290, 214));
+        setPreferredSize(new Dimension(ANCHO, ALTO_MINIMO));
         add(menu, BorderLayout.NORTH);
     }
 
@@ -45,7 +50,7 @@ public class PanelAcciones extends CuadroRPG {
             menu.agregar("Item", turno && !estado.getItems().isEmpty(), this::mostrarItems);
             menu.agregar("Defender", turno, controlador::defender);
         }
-        menu.terminar();
+        terminarMenu();
     }
 
     private void mostrarHabilidades() {
@@ -58,7 +63,7 @@ public class PanelAcciones extends CuadroRPG {
                 () -> habilidadElegida(indice));
         }
         menu.agregar("Volver", true, this::mostrarPrincipal);
-        menu.terminar();
+        terminarMenu();
     }
 
     private void habilidadElegida(int indice) {
@@ -81,7 +86,7 @@ public class PanelAcciones extends CuadroRPG {
             }
         }
         menu.agregar("Volver", true, this::mostrarHabilidades);
-        menu.terminar();
+        terminarMenu();
     }
 
     private void mostrarItems() {
@@ -92,6 +97,14 @@ public class PanelAcciones extends CuadroRPG {
             menu.agregar(items.get(i), true, () -> controlador.usarItem(indice));
         }
         menu.agregar("Volver", true, this::mostrarPrincipal);
+        terminarMenu();
+    }
+
+    /** El cuadro crece si hay más opciones que las que entran (por ejemplo, muchos ítems). */
+    private void terminarMenu() {
         menu.terminar();
+        int alto = Math.max(ALTO_MINIMO, MARGEN_VERTICAL + menu.getCantidad() * ALTO_FILA);
+        setPreferredSize(new Dimension(ANCHO, alto));
+        revalidate();
     }
 }

@@ -16,6 +16,16 @@ public class Jefe extends Enemigo {
     }
 
     @Override
+    public String getDescripcion() {
+        return "Jefe final";
+    }
+
+    @Override
+    public String getSprite() {
+        return "jefe.png";
+    }
+
+    @Override
     public Accion elegirAccion(Batalla batalla) {
         Habilidad guadania = getHabilidades().get(0);
         Habilidad llamado = getHabilidades().get(1);

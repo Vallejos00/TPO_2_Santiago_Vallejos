@@ -11,6 +11,16 @@ public class MagoOscuro extends Enemigo {
     }
 
     @Override
+    public String getDescripcion() {
+        return "Hechicero de rayos sombríos";
+    }
+
+    @Override
+    public String getSprite() {
+        return "magooscuro.png";
+    }
+
+    @Override
     public Accion elegirAccion(Batalla batalla) {
         Habilidad rayo = getHabilidades().get(0);
         if (rayo.puedeUsarse(this)) {

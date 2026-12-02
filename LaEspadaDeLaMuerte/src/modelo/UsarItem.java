@@ -2,20 +2,28 @@ package modelo;
 
 public class UsarItem extends Accion {
 
-    private final Entidad usuario;
     private final Item item;
 
     public UsarItem(Entidad usuario, Item item) {
-        this.usuario = usuario;
+        super(usuario, usuario);
         this.item = item;
+    }
+
+    /** Solo se puede usar un ítem que realmente está en el inventario de quien lo usa. */
+    @Override
+    public boolean esValida() {
+        return getActor().estaViva() && getActor().poseeItem(item);
     }
 
     @Override
     public void ejecutar() {
-        item.aplicarEfecto(usuario);
-        if (usuario instanceof Personaje) {
-            ((Personaje) usuario).getInventario().eliminarItem(item);
+        Entidad usuario = getActor();
+        if (!esValida()) {
+            setResultado(usuario.getNombre() + " no tiene ese ítem.");
+            return;
         }
-        setResultado(usuario.getNombre() + " usó " + item.getNombre() + ".");
+        item.aplicarEfecto(usuario);
+        usuario.descartarItem(item);
+        setResultado(item.mensajeDeUso(usuario));
     }
 }

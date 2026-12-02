@@ -25,6 +25,8 @@ public class Partida implements Serializable {
             p.getInventario().agregarItem(new PocionVida());
             p.getInventario().agregarItem(new PocionMana());
             p.getInventario().agregarItem(new Elixir());
+            p.getInventario().agregarItem(new Arma("Espada de Hierro", 4));
+            p.getInventario().agregarItem(new Armadura("Cota de Malla", 3));
         }
 
         batallas.clear();
@@ -38,6 +40,11 @@ public class Partida implements Serializable {
 
     /** Pasa a la siguiente batalla; la party descansa un poco (y revive a los caídos). */
     public void avanzarBatalla() {
+        if (batallaActual == null
+                || !batallaActual.estaTerminada()
+                || batallaActual.getEnemigo().estaViva()) {
+            throw new IllegalStateException("No se puede avanzar: la batalla actual no fue ganada.");
+        }
         int siguiente = batallas.indexOf(batallaActual) + 1;
         batallaActual = siguiente < batallas.size() ? batallas.get(siguiente) : null;
 

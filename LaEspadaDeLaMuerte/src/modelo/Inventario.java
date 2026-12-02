@@ -19,6 +19,10 @@ public class Inventario implements Serializable {
         items.remove(item);
     }
 
+    public boolean contiene(Item item) {
+        return items.contains(item);
+    }
+
     public List<Item> getItems() {
         return Collections.unmodifiableList(items);
     }

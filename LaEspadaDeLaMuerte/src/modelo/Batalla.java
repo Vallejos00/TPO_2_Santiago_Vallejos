@@ -34,13 +34,40 @@ public class Batalla implements Serializable {
 
     /** Resuelve el turno de la entidad actual si es un enemigo (su IA elige la acción). */
     public void ejecutarTurno() {
-        if (estaTerminada() || !(turnoActual instanceof Enemigo)) {
+        if (estaTerminada() || turnoActual.esHeroe()) {
             return;
         }
         Accion accion = ((Enemigo) turnoActual).elegirAccion(this);
+        if (!ejecutarAccion(accion)) {
+            registrar(turnoActual.getNombre() + " duda y pierde el turno.");
+            terminarTurno();
+        }
+    }
+
+    /**
+     * Única puerta de entrada para ejecutar acciones: el modelo se protege solo.
+     * Rechaza la acción si la batalla ya terminó, si no es el turno del actor,
+     * si alguno de los involucrados no participa de esta batalla o si la acción no es válida.
+     *
+     * @return true si se ejecutó (y por lo tanto el turno avanzó)
+     */
+    public boolean ejecutarAccion(Accion accion) {
+        if (estaTerminada()
+                || accion.getActor() != turnoActual
+                || !participa(accion.getActor())
+                || !participa(accion.getObjetivo())
+                || !accion.esValida()) {
+            return false;
+        }
         accion.ejecutar();
         registrar(accion.getResultado());
         terminarTurno();
+        return true;
+    }
+
+    /** true si la entidad es el enemigo de esta batalla o forma parte de su party. */
+    public boolean participa(Entidad entidad) {
+        return entidad == enemigo || party.getPersonajes().contains(entidad);
     }
 
     /** Pasa al siguiente turno; si la ronda se agotó, arma una nueva según la velocidad. */
@@ -72,6 +99,31 @@ public class Batalla implements Serializable {
         }
         orden.sort((a, b) -> b.getVelocidad() - a.getVelocidad());
         return orden;
+    }
+
+    /**
+     * Los próximos turnos, empezando por quien juega ahora. Si la ronda actual se agota,
+     * completa con el orden de la ronda siguiente (que se arma por velocidad).
+     */
+    public List<Entidad> getProximosTurnos(int cantidad) {
+        List<Entidad> proximos = new ArrayList<>();
+        if (estaTerminada()) {
+            return proximos;
+        }
+        for (int i = indiceTurno; i < ordenRonda.size() && proximos.size() < cantidad; i++) {
+            if (ordenRonda.get(i).estaViva()) {
+                proximos.add(ordenRonda.get(i));
+            }
+        }
+        List<Entidad> siguiente = ordenTurnos();
+        while (proximos.size() < cantidad && !siguiente.isEmpty()) {
+            for (Entidad e : siguiente) {
+                if (proximos.size() < cantidad) {
+                    proximos.add(e);
+                }
+            }
+        }
+        return proximos;
     }
 
     public void registrar(String mensaje) {

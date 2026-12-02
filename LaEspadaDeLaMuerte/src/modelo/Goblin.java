@@ -10,6 +10,16 @@ public class Goblin extends Enemigo {
     }
 
     @Override
+    public String getDescripcion() {
+        return "Oportunista: ataca al más herido";
+    }
+
+    @Override
+    public String getSprite() {
+        return "goblin.png";
+    }
+
+    @Override
     public Accion elegirAccion(Batalla batalla) {
         return new Atacar(this, personajeMasDebil(batalla));
     }

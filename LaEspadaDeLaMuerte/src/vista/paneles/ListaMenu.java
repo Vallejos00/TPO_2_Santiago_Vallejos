@@ -62,6 +62,10 @@ public class ListaMenu extends JPanel {
         }
     }
 
+    public int getCantidad() {
+        return filas.size();
+    }
+
     /** Llamar después de agregar todas las opciones. */
     public void terminar() {
         revalidate();

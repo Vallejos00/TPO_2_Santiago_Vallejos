@@ -9,4 +9,14 @@ public class Mago extends Personaje {
         agregarHabilidad(new HabilidadOfensiva("Rayo", 8, 18));
         agregarHabilidad(new HabilidadOfensiva("Bola de Fuego", 15, 32));
     }
+
+    @Override
+    public String getDescripcion() {
+        return "Daño mágico y control";
+    }
+
+    @Override
+    public String getSprite() {
+        return "mago.png";
+    }
 }

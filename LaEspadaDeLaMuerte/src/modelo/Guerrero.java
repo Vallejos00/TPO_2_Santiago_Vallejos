@@ -8,4 +8,14 @@ public class Guerrero extends Personaje {
         super(nombre, 120, 40, 18, 10, 8);
         agregarHabilidad(new HabilidadOfensiva("Golpe Brutal", 10, 20));
     }
+
+    @Override
+    public String getDescripcion() {
+        return "Tanque y daño físico";
+    }
+
+    @Override
+    public String getSprite() {
+        return "guerrero.png";
+    }
 }

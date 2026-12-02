@@ -17,6 +17,8 @@ y guarda la partida en `partida.sav` relativos a esa carpeta.
 - Menú: mouse o flechas ↑ ↓ + Enter.
 - Orden de turnos según la **velocidad** de cada personaje/enemigo.
 - En tu turno: **Atacar**, **Habilidad** (elegís cuál y, si cura, a quién), **Item** o **Defender**.
+- Arriba a la derecha ves el **orden de los próximos turnos**.
+- En **Item** también están las armas y armaduras: al usarlas te las equipás y suman ataque o defensa (el equipo anterior vuelve al inventario).
 - Al ganar una batalla recibís XP (para los personajes vivos) y oro; los personajes suben de nivel.
 - Entre batallas podés **guardar la partida**. Desde el menú principal podés **cargarla**.
 - 4 batallas: Goblin → Orco → Mago Oscuro → La Muerte (jefe final).
@@ -25,7 +27,7 @@ y guarda la partida en `partida.sav` relativos a esa carpeta.
 
 | Paquete        | Contenido |
 |----------------|-----------|
-| `modelo`       | Entidad, Personaje (+ Guerrero, Mago, Arquero, Curador), Enemigo (+ Goblin, Orco, MagoOscuro, Jefe), Partida, Party, Batalla, Accion (+ Atacar, Defender, UsarHabilidad, UsarItem), Habilidad, Item (+ PocionVida, PocionMana, Elixir), Inventario, Recompensa, GestorPartida |
+| `modelo`       | Entidad, Personaje (+ Guerrero, Mago, Arquero, Curador), Enemigo (+ Goblin, Orco, MagoOscuro, Jefe), Partida, Party, Batalla, Accion (+ Atacar, Defender, UsarHabilidad, UsarItem), Habilidad, Item (+ PocionVida, PocionMana, Elixir, y los equipables Equipo > Arma, Armadura), Inventario, Recompensa, GestorPartida |
 | `controlador`  | ControladorPartida, ControladorBatalla, ConversorDTO |
 | `vista`        | VentanaPrincipal, VistaInicio, VistaParty, VistaBatalla, VistaResultados |
 | `vista.paneles`| Componentes de Swing reutilizables (cuadros, menú, barras, tarjetas, escena) |

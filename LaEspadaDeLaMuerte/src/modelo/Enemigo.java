@@ -12,6 +12,11 @@ public abstract class Enemigo extends Entidad {
         super(nombre, vidaMaxima, manaMaximo, ataque, defensa, velocidad);
     }
 
+    @Override
+    public boolean esHeroe() {
+        return false;
+    }
+
     /** Cada enemigo decide su acción a su manera (comportamiento propio). */
     public abstract Accion elegirAccion(Batalla batalla);
 

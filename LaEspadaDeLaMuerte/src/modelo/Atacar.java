@@ -2,16 +2,27 @@ package modelo;
 
 public class Atacar extends Accion {
 
-    private final Entidad atacante;
-    private final Entidad objetivo;
-
     public Atacar(Entidad atacante, Entidad objetivo) {
-        this.atacante = atacante;
-        this.objetivo = objetivo;
+        super(atacante, objetivo);
+    }
+
+    /** Se ataca a un rival vivo; nunca a un aliado ni a uno mismo. */
+    @Override
+    public boolean esValida() {
+        return getActor().estaViva()
+                && getObjetivo().estaViva()
+                && !getActor().esAliadoDe(getObjetivo());
     }
 
     @Override
     public void ejecutar() {
+        Entidad atacante = getActor();
+        Entidad objetivo = getObjetivo();
+        if (!esValida()) {
+            setResultado(atacante.getNombre() + " no puede atacar a " + objetivo.getNombre() + ".");
+            return;
+        }
+
         int danio = Math.max(1, atacante.getAtaque() - objetivo.getDefensa());
         int antes = objetivo.getVida();
         objetivo.recibirDanio(danio);
